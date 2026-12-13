@@ -12,6 +12,7 @@ function App() {
   const [productDetailsOpen, setProductDetailsOpen] = useState(false);
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const toggleProductDetails = () => {
     setProductDetailsOpen(!productDetailsOpen);
@@ -40,19 +41,28 @@ function App() {
 
           <p className="storeName text-white ps-3 py-1 m-0">Capstone</p>
         </div>
-        <SearchBar search={search} setSearch={setSearch} />
+        <SearchBar
+          search={search}
+          setSearch={setSearch}
+          loading={loading}
+          setLoading={setLoading}
+        />
       </div>
 
-      <ProductList
+      <ProductList setProductList={setProductList} setLoading={setLoading} />
+
+      <DisplayProducts
         productList={productList}
         setSelectedProduct={setSelectedProduct}
         setProductDetailsOpen={setProductDetailsOpen}
+        loading={loading}
       />
 
       <ProductDetails
         productDetailsOpen={productDetailsOpen}
         toggleProductDetails={toggleProductDetails}
         selectedProduct={selectedProduct}
+        setCart={setCart}
       />
 
       <Cart cartOpen={cartOpen} toggleCart={toggleCart} cart={cart} />
