@@ -4,33 +4,28 @@ import { Card, CardBody, CardTitle, CardText, Button } from "reactstrap";
 function ProductCard({ product }) {
   return (
     <Card>
-      <img
-        src={product.image}
-        alt={`${car.make} ${car.model}`}
-        className="carImage"
-      />
+      <img src={product.images} alt={product.title} className="productImage" />
 
       <CardBody>
-        <CardTitle tag="h5">
-          {car.make} {car.model}
-        </CardTitle>
+        <CardTitle tag="h5">{product.title}</CardTitle>
 
         <CardText>
-          <p>Year: {car.year}</p>
-          <p>Price: {car.price}</p>
+          <p>{product.rating}</p>
+          <p>{product.price}</p>
+          <p>`In ${product.category}`</p>
         </CardText>
 
-        {car.available === true ? (
+        {product.stock > 0 ? (
+          <Button type="submit" className="w-100 bg-warning">
+            Add to Cart
+          </Button>
+        ) : (
           <Button
             type="submit"
             className="w-100"
-            style={{ backgroundColor: "#9fa5ab" }}
+            style={{ backgroundColor: "#9FA5AB" }}
           >
-            Book a Test
-          </Button>
-        ) : (
-          <Button type="submit" className="w-100 bg-primary">
-            Sold
+            Sold Out
           </Button>
         )}
       </CardBody>
