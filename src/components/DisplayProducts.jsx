@@ -1,4 +1,4 @@
-import React from "react";
+import ProductCard from "./ProductCard";
 
 function DisplayProducts({
   productList,
@@ -23,8 +23,6 @@ function DisplayProducts({
               <div
                 className="col-md-6"
                 key={product.id}
-                tag="button"
-                action
                 onClick={() => handleClick(product)}
               >
                 <ProductCard product={product} />

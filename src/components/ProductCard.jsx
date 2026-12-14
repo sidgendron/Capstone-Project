@@ -1,10 +1,14 @@
-import "./css/ProductCard.css";
+import "../css/ProductCard.css";
 import { Card, CardBody, CardTitle, CardText, Button } from "reactstrap";
 
 function ProductCard({ product }) {
   return (
     <Card>
-      <img src={product.images} alt={product.title} className="productImage" />
+      <img
+        src={product.thumbnail}
+        alt={product.title}
+        className="productImage"
+      />
 
       <CardBody>
         <CardTitle tag="h5">{product.title}</CardTitle>
@@ -12,7 +16,7 @@ function ProductCard({ product }) {
         <CardText>
           <p>{product.rating}</p>
           <p>{product.price}</p>
-          <p>`In ${product.category}`</p>
+          <p>{`In ${product.category}`}</p>
         </CardText>
 
         {product.stock > 0 ? (

@@ -6,7 +6,7 @@ function ProductList({ setProductList, setLoading }) {
       try {
         setLoading(true);
 
-        const productsUrl = `https://dummyjson.com/docs/products`;
+        const productsUrl = `https://dummyjson.com/products`;
 
         const productsResponse = await fetch(productsUrl);
 
