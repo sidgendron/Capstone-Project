@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-function ProductList({ setProductList, setLoading }) {
+function ProductList({ setAllProducts, setProductList, setLoading }) {
   useEffect(() => {
     async function fetchProducts() {
       try {
@@ -18,6 +18,7 @@ function ProductList({ setProductList, setLoading }) {
 
         const productsData = await productsResponse.json();
 
+        setAllProducts(productsData.products);
         setProductList(productsData.products);
       } catch (error) {
         alert(error.message);
@@ -27,7 +28,7 @@ function ProductList({ setProductList, setLoading }) {
     }
 
     fetchProducts();
-  }, [setProductList, setLoading]);
+  }, [setAllProducts, setProductList, setLoading]);
 }
 
 export default ProductList;

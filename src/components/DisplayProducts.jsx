@@ -20,11 +20,15 @@ function DisplayProducts({
         <>
           <h3 className="mb-4 pt-3">All Products</h3>
           <div className="displayProducts">
-            {productList.map((product) => (
-              <div className="productItem" key={product.id}>
-                <ProductCard product={product} handleClick={handleClick} />
-              </div>
-            ))}
+            {productList.length === 0 ? (
+              <p>No products found.</p>
+            ) : (
+              productList.map((product) => (
+                <div className="productItem" key={product.id}>
+                  <ProductCard product={product} handleClick={handleClick} />
+                </div>
+              ))
+            )}
           </div>
         </>
       )}
