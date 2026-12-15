@@ -1,3 +1,4 @@
+import "../css/DisplayProducts.css";
 import ProductCard from "./ProductCard";
 
 function DisplayProducts({
@@ -12,20 +13,16 @@ function DisplayProducts({
   };
 
   return (
-    <div>
+    <div className="container-fluid">
       {loading ? (
         <p>Loading products...</p>
       ) : (
         <>
-          <h2 className="mb-4">All Products</h2>
-          <div className="row justify-content-center g-4">
+          <h3 className="mb-4 pt-3">All Products</h3>
+          <div className="displayProducts">
             {productList.map((product) => (
-              <div
-                className="col-md-6"
-                key={product.id}
-                onClick={() => handleClick(product)}
-              >
-                <ProductCard product={product} />
+              <div className="productItem" key={product.id}>
+                <ProductCard product={product} handleClick={handleClick} />
               </div>
             ))}
           </div>
