@@ -1,7 +1,7 @@
 import "../css/ProductCard.css";
 import { Card, CardBody, CardTitle, CardText, Button } from "reactstrap";
 
-function ProductCard({ product, handleClick }) {
+function ProductCard({ product, handleClick, cart, setCart }) {
   const stars = 5;
   const discountedPrice =
     product.price - (product.price * product.discountPercentage) / 100;
@@ -67,7 +67,11 @@ function ProductCard({ product, handleClick }) {
         </CardText>
 
         {product.stock > 0 ? (
-          <Button type="submit" className="productButton bg-warning">
+          <Button
+            type="submit"
+            className="productButton bg-warning"
+            onClick={() => setCart((cart) => [...cart, product])}
+          >
             Add to Cart
           </Button>
         ) : (

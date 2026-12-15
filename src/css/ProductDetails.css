@@ -1,0 +1,81 @@
+.productDetailsContainer {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 1400px;
+  padding: 20px 50px;
+  font-size: 15px;
+}
+
+.backButton {
+  background-color: #ffffff;
+  border: none !important;
+  cursor: pointer;
+  color: #6c757d;
+}
+
+.backButton:hover {
+  color: #d98b07 !important;
+  text-decoration: underline;
+}
+
+.productDetailsImage {
+  max-width: 100%;
+  height: 500px !important;
+  object-fit: contain;
+}
+
+.productDetails {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.storeLink {
+  color: #014ea7;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 5px;
+}
+
+.storeLink:hover {
+  color: #d98b07 !important;
+  text-decoration: underline;
+}
+
+.divider {
+  border: 1px solid #f3f2f2;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+.price {
+  font-size: 24px;
+  color: #a90416;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.inStock {
+  font-size: 20px;
+  color: #0d7401;
+}
+
+.addToCartButton,
+.buyNowButton {
+  display: block !important;
+  width: 100% !important;
+  padding: 7px !important;
+  border: none !important;
+  border-radius: 20px !important;
+  color: #000000 !important;
+  margin-bottom: 10px !important;
+}
+
+.buyNowButton {
+  background-color: #fa8e00 !important;
+}
+
+.sellerInformation {
+  font-size: 13px !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}

@@ -6,6 +6,8 @@ function DisplayProducts({
   setSelectedProduct,
   setProductDetailsOpen,
   loading,
+  cart,
+  setCart,
 }) {
   const handleClick = (product) => {
     setSelectedProduct(product);
@@ -25,7 +27,12 @@ function DisplayProducts({
             ) : (
               productList.map((product) => (
                 <div className="productItem" key={product.id}>
-                  <ProductCard product={product} handleClick={handleClick} />
+                  <ProductCard
+                    product={product}
+                    handleClick={handleClick}
+                    cart={cart}
+                    setCart={setCart}
+                  />
                 </div>
               ))
             )}
