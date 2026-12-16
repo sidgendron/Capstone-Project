@@ -1,6 +1,14 @@
 import "../css/SearchBar.css";
 
-function SearchBar({ search, setSearch, allProducts, setProductList }) {
+function SearchBar({
+  search,
+  setSearch,
+  allProducts,
+  setProductList,
+  setCartOpen,
+  setProductDetailsOpen,
+  setSelectedProduct,
+}) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -14,6 +22,9 @@ function SearchBar({ search, setSearch, allProducts, setProductList }) {
     );
 
     setProductList(searchResults);
+    setCartOpen(false);
+    setProductDetailsOpen(false);
+    setSelectedProduct(null);
   };
 
   return (
@@ -29,7 +40,13 @@ function SearchBar({ search, setSearch, allProducts, setProductList }) {
           placeholder="Search products"
           className="searchBar"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+
+            if (e.target.value.trim() === "") {
+              setProductList(allProducts);
+            }
+          }}
         />
         <button type="submit" className="searchButton">
           <svg

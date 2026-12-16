@@ -1,6 +1,7 @@
 .searchBar {
   padding: 6px;
   height: 38px;
+  min-width: 200px;
   border-radius: 6px 0 0 6px;
   border: 1px solid #fa8e00;
   outline: none;
