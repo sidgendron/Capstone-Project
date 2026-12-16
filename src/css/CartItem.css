@@ -44,6 +44,14 @@
   border-radius: 180px;
 }
 
+.decrement:hover {
+  background: #d8dcde !important;
+}
+
+.increment:hover {
+  background: #3d62c1 !important;
+}
+
 .cartItemTotalPrice {
   font-size: 19px;
   font-weight: bold;
@@ -69,4 +77,8 @@
   border: none !important;
   border-radius: 180px !important;
   padding: 12px !important;
+}
+
+.removeButton:hover {
+  background-color: #c20218 !important;
 }

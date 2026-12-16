@@ -70,8 +70,16 @@
   margin-bottom: 10px !important;
 }
 
+.addToCartButton:hover {
+  background: #ffb507 !important;
+}
+
 .buyNowButton {
   background-color: #fa8e00 !important;
+}
+
+.buyNowButton:hover {
+  background: #fa8100 !important;
 }
 
 .sellerInformation {

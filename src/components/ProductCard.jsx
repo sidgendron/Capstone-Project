@@ -83,7 +83,7 @@ function ProductCard({ product, handleClick, cart, setCart }) {
         {product.stock > 0 ? (
           <Button
             type="submit"
-            className="productButton bg-warning"
+            className="productButton cardAddToCartButton bg-warning"
             onClick={addToCart}
           >
             Add to Cart

@@ -54,12 +54,15 @@ function CartItem({ cartItem, setCart }) {
           </CardText>
 
           <div className="cartItemCounter">
-            <button className="cartItemCounterButton" onClick={decrement}>
+            <button
+              className="cartItemCounterButton decrement"
+              onClick={decrement}
+            >
               -
             </button>
             <p className="p-0 m-0">{cartItem.count}</p>
             <button
-              className="cartItemCounterButton"
+              className="cartItemCounterButton increment"
               style={{ backgroundColor: "#476dcd", color: "#ffffff" }}
               onClick={increment}
             >
