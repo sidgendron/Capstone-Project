@@ -6,6 +6,20 @@ function ProductCard({ product, handleClick, cart, setCart }) {
   const discountedPrice =
     product.price - (product.price * product.discountPercentage) / 100;
 
+  const addToCart = () => {
+    const existingItem = cart.find((item) => item.id === product.id);
+
+    if (existingItem) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id ? { ...item, count: item.count + 1 } : item,
+        ),
+      );
+    } else {
+      setCart([...cart, { ...product, count: 1 }]);
+    }
+  };
+
   return (
     <Card className="productCard">
       <img
@@ -70,7 +84,7 @@ function ProductCard({ product, handleClick, cart, setCart }) {
           <Button
             type="submit"
             className="productButton bg-warning"
-            onClick={() => setCart((cart) => [...cart, product])}
+            onClick={addToCart}
           >
             Add to Cart
           </Button>

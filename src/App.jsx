@@ -16,14 +16,6 @@ function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const toggleProductDetails = () => {
-    setProductDetailsOpen(!productDetailsOpen);
-  };
-
-  const toggleCart = () => {
-    setCartOpen(!cartOpen);
-  };
-
   return (
     <div className="container-fluid m-0 p-0">
       <div className="header bg-dark w-100">
@@ -49,7 +41,7 @@ function App() {
           setProductList={setProductList}
         />
 
-        <button className="cartButton" onClick={toggleCart}>
+        <button className="cartButton" onClick={() => setCartOpen(true)}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="35"
@@ -70,7 +62,14 @@ function App() {
       />
 
       {cartOpen ? (
-        <Cart cartOpen={cartOpen} toggleCart={toggleCart} cart={cart} />
+        <Cart
+          cartOpen={cartOpen}
+          setCartOpen={setCartOpen}
+          cart={cart}
+          setCart={setCart}
+          setProductDetailsOpen={setProductDetailsOpen}
+          setSelectedProduct={setSelectedProduct}
+        />
       ) : productDetailsOpen ? (
         <ProductDetails
           productDetailsOpen={productDetailsOpen}

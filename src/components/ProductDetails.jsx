@@ -19,6 +19,22 @@ function ProductDetails({
   const discount = selectedProduct.price - discountedPrice;
   const stars = 5;
 
+  const addToCart = () => {
+    const existingItem = cart.find((item) => item.id === selectedProduct.id);
+
+    if (existingItem) {
+      setCart(
+        cart.map((item) =>
+          item.id === selectedProduct.id
+            ? { ...item, count: item.count + 1 }
+            : item,
+        ),
+      );
+    } else {
+      setCart([...cart, { ...selectedProduct, count: 1 }]);
+    }
+  };
+
   return (
     <div className="productDetailsContainer">
       <button
@@ -114,7 +130,7 @@ function ProductDetails({
               <Button
                 type="submit"
                 className="addToCartButton bg-warning"
-                onClick={() => setCart([...cart, selectedProduct])}
+                onClick={addToCart}
               >
                 Add to Cart
               </Button>
