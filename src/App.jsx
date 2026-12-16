@@ -21,7 +21,7 @@ function App() {
   return (
     <div className="container-fluid m-0 p-0">
       <div className="header bg-dark w-100">
-        {/*Header with icon*/}
+        {/*Store name with icon*/}
         <div className="d-flex align-items-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -37,6 +37,7 @@ function App() {
 
           <p className="storeName text-white ps-3 py-1 m-0">Capstone</p>
         </div>
+        {/*Search bar and cart button*/}
         <div className="d-flex align-items-center flex-row justify-content-end gap-lg-5 gap-md-3 gap-sm-1">
           <SearchBar
             search={search}
@@ -48,7 +49,11 @@ function App() {
             setSelectedProduct={setSelectedProduct}
           />
 
-          <button className="cartButton" onClick={() => setCartOpen(true)}>
+          <button
+            type="button"
+            className="cartButton"
+            onClick={() => setCartOpen(true)}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="38"
