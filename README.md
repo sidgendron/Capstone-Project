@@ -2,7 +2,12 @@ Project description: frontend-only e-commerce storefront using React and CSS, wh
 
 Student name: Sydney Gendron-Silva.
 
-Set up/run instructions: download the project from GitHub.
+Set up/run instructions:
+
+1. Download the project from GitHub.
+2. Open the project folder in a terminal and run the command "npm install" to install the dependencies.
+3. In the terminal, also install Reactstrap and Boostrap by running the command "npm install reactstrap bootstrap".
+4. To see the application, run the command "npm run dev" in the terminal, and open the returned local URL.
 
 Required features implemented:
 Fetch products from DummyJSON using useEffect and fetch (or an equivalent asynchronous approach).
