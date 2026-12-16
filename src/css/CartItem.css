@@ -1,0 +1,72 @@
+.cartItemCard,
+.cartItemCardBody {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between;
+  align-items: center;
+  height: auto;
+  padding: 5px !important;
+  border: none !important;
+}
+
+.cartItemCard:hover {
+  box-shadow: 6px 6px 6px rgba(51, 51, 51, 0.2);
+}
+
+.cartItemImage {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.cartItemPrice {
+  font-size: 19px;
+  font-weight: bold;
+  color: #476dcd;
+}
+
+.cartItemCounter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 18px;
+}
+
+.cartItemCounterButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 180px;
+}
+
+.cartItemTotalPrice {
+  font-size: 19px;
+  font-weight: bold;
+  color: #000000;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.cartItemDivider {
+  display: flex;
+  flex-direction: row !important;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.removeButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #cd0119 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 180px !important;
+  padding: 12px !important;
+}

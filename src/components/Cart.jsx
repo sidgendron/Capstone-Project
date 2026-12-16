@@ -13,6 +13,13 @@ function Cart({
     return null;
   }
 
+  const totalPrice = cart.reduce((total, item) => {
+    const discountedPrice =
+      item.price - (item.price * item.discountPercentage) / 100;
+
+    return total + item.count * discountedPrice;
+  }, 0);
+
   return (
     <div className="m-3">
       <div className="displayCart">
@@ -64,27 +71,62 @@ function Cart({
           </div>
         ) : (
           <div>
-            <h3>Shopping cart</h3>
+            <h3 className="mb-4">Shopping cart</h3>
 
-            {cart.map((cartItem) => (
-              <div className="cartItem" key={cartItem.id}>
-                <CartItem cartItem={cartItem} setCart={setCart} />
+            <div className="row">
+              <div className="col-12 col-lg-8">
+                {cart.map((cartItem) => (
+                  <div className="cartItem" key={cartItem.id}>
+                    <CartItem cartItem={cartItem} setCart={setCart} />
+                  </div>
+                ))}
               </div>
-            ))}
 
-            <div>
-              <h2>Order Summary</h2>
-              <p>Items: </p>
-              <p>Shipping:</p>
+              <div className="col-12 col-lg-4">
+                <div className="mt-5 mt-lg-0">
+                  <h3 className="mb-4">Order Summary</h3>
+                  <div className="cartSummaryDetails">
+                    <p className="itemCount">
+                      Items (
+                      {cart.reduce((total, item) => total + item.count, 0)})
+                    </p>
+                    <p className="total">${totalPrice.toFixed(2)}</p>
+                    <p className="shipping">Shipping:</p>
+                    <p className="shippingCost">FREE</p>
+                  </div>
 
-              <div></div>
+                  <div className="cartSummaryDivider"></div>
 
-              <p>Total:</p>
+                  <div className="cartSummaryTotal">
+                    <h5 className="total">Total</h5>
+                    <p className="cost">${totalPrice.toFixed(2)}</p>
+                  </div>
 
-              <button>Proceed to Checkout</button>
-              <button onClick={() => setCartOpen(false)}>
-                Continue Shopping
-              </button>
+                  <button type="button" className="proceedToCheckoutButton">
+                    Proceed to Checkout
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="30"
+                      height="30"
+                      fill="currentColor"
+                      className="bi bi-arrow-right-short"
+                      viewBox="0 0 16 16"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="cartContinueShoppingButton"
+                    onClick={() => setCartOpen(false)}
+                  >
+                    Continue Shopping
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
