@@ -128,13 +128,13 @@ function ProductDetails({
               </CardText>
 
               <Button
-                type="submit"
+                type="button"
                 className="addToCartButton bg-warning"
                 onClick={addToCart}
               >
                 Add to Cart
               </Button>
-              <Button type="submit" className="buyNowButton">
+              <Button type="button" className="buyNowButton">
                 Buy Now
               </Button>
 

@@ -82,7 +82,7 @@ function ProductCard({ product, handleClick, cart, setCart }) {
 
         {product.stock > 0 ? (
           <Button
-            type="submit"
+            type="button"
             className="productButton cardAddToCartButton bg-warning"
             onClick={addToCart}
           >
@@ -90,7 +90,7 @@ function ProductCard({ product, handleClick, cart, setCart }) {
           </Button>
         ) : (
           <Button
-            type="submit"
+            type="button"
             className="productButton"
             style={{ backgroundColor: "#CCCCD2" }}
           >

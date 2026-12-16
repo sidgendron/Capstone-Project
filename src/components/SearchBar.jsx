@@ -18,7 +18,7 @@ function SearchBar({
     }
 
     const searchResults = allProducts.filter((product) =>
-      product.title.toLowerCase().includes(search.toLowerCase()),
+      product.title.toLowerCase().includes(search.trim().toLowerCase()),
     );
 
     setProductList(searchResults);

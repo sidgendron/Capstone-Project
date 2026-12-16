@@ -54,14 +54,14 @@ function CartItem({ cartItem, setCart }) {
           </CardText>
 
           <div className="cartItemCounter">
-            <button
+            <button type="button"
               className="cartItemCounterButton decrement"
               onClick={decrement}
             >
               -
             </button>
             <p className="p-0 m-0">{cartItem.count}</p>
-            <button
+            <button type="button"
               className="cartItemCounterButton increment"
               style={{ backgroundColor: "#476dcd", color: "#ffffff" }}
               onClick={increment}
@@ -80,7 +80,7 @@ function CartItem({ cartItem, setCart }) {
               </p>
             </CardText>
 
-            <button className="removeButton" onClick={removeItem}>
+            <button type="button" className="removeButton" onClick={removeItem}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="18"
